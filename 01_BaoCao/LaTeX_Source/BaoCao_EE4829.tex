@@ -1,0 +1,961 @@
+\documentclass[11pt, a4paper, twoside]{report}
+
+% ==================== CAU HINH TRANG IN HAI MAT ====================
+\usepackage[
+    a4paper,
+    twoside,
+    inner=2.8cm,
+    outer=1.8cm,
+    top=2.0cm,
+    bottom=2.0cm,
+    headheight=14pt,
+    headsep=8pt,
+    footskip=0.85cm
+]{geometry}
+
+% ==================== PHONG CHU & TIENG VIET (XeLaTeX) ====================
+\usepackage[no-math]{fontspec}
+\setmainfont{times.ttf}[
+    Path = C:/Windows/Fonts/,
+    BoldFont = timesbd.ttf,
+    ItalicFont = timesi.ttf,
+    BoldItalicFont = timesbi.ttf
+]
+\setsansfont{arial.ttf}[
+    Path = C:/Windows/Fonts/,
+    BoldFont = arialbd.ttf,
+    ItalicFont = ariali.ttf,
+    BoldItalicFont = arialbi.ttf
+]
+\setmonofont{consola.ttf}[
+    Path = C:/Windows/Fonts/,
+    BoldFont = consolab.ttf,
+    Scale = 0.84
+]
+
+% ==================== TOAN HOC, BANG BIEU, DO HOA ====================
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{hyperref}
+
+% ==================== MAU SAC NHAN DIEN HUST ====================
+\definecolor{hustred}{RGB}{206, 22, 40}
+\definecolor{hustnavy}{RGB}{11, 46, 89}
+\definecolor{codebg}{RGB}{248, 249, 250}
+\definecolor{codeframe}{RGB}{205, 212, 220}
+\definecolor{codecomment}{RGB}{34, 120, 62}
+\definecolor{codekw}{RGB}{11, 46, 140}
+\definecolor{codestr}{RGB}{163, 21, 21}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=hustnavy,
+    citecolor=hustred,
+    urlcolor=hustnavy,
+    bookmarksnumbered=true,
+    pdftitle={Bao cao BTL EE4829 - Dieu khien giu doi hinh da UAV va tranh vat can bang Improved APF},
+    pdfauthor={Phan Nhat Dung, Do Hieu Vinh}
+}
+
+% ==================== VIET HOA TEN CAC MUC ====================
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh mục hình vẽ}
+\renewcommand{\listtablename}{Danh mục bảng biểu}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\appendixname}{Phụ lục}
+\renewcommand{\lstlistingname}{Mã nguồn}
+\setcounter{tocdepth}{1}
+
+% ==================== CAU HINH HIEN THI CODE MATLAB ====================
+\lstdefinestyle{matlabstyle}{
+    language=Matlab,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    framesep=3pt,
+    xleftmargin=11pt,
+    xrightmargin=3pt,
+    basicstyle=\ttfamily\fontsize{6.2}{7.1}\selectfont,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecomment},
+    stringstyle=\color{codestr},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=5pt,
+    stepnumber=1,
+    tabsize=4,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=true,
+    columns=flexible,
+    captionpos=t,
+    aboveskip=4pt,
+    belowskip=5pt
+}
+\lstset{style=matlabstyle}
+
+% ==================== TIEU DE CHUONG GON GANG ====================
+\makeatletter
+\def\@makechapterhead#1{%
+  \vspace*{2pt}%
+  {\parindent \z@ \raggedright \normalfont
+    \ifnum \c@secnumdepth >\m@ne
+      {\color{hustred}\normalsize\bfseries \MakeUppercase{\@chapapp}\space \thechapter}%
+      \par\nobreak
+      \vskip 2pt
+    \fi
+    \interlinepenalty\@M
+    {\color{hustnavy}\LARGE\bfseries #1}\par\nobreak
+    \vskip 3pt
+    {\color{hustred}\hrule height 1.2pt}%
+    \vskip 10pt
+  }}
+\def\@makeschapterhead#1{%
+  \vspace*{2pt}%
+  {\parindent \z@ \raggedright \normalfont
+    \interlinepenalty\@M
+    {\color{hustnavy}\LARGE\bfseries #1}\par\nobreak
+    \vskip 3pt
+    {\color{hustred}\hrule height 1.2pt}%
+    \vskip 10pt
+  }}
+\makeatother
+
+% ==================== HEADER / FOOTER IN HAI MAT ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\footnotesize\itshape EE4829 -- Điều khiển nối mạng (2026.1)}
+\fancyhead[LO,RE]{\footnotesize\itshape Đại học Bách khoa Hà Nội}
+\fancyfoot[LE,RO]{\footnotesize\textbf{\thepage}}
+\fancyfoot[LO,RE]{\footnotesize Điều khiển giữ đội hình đa UAV \& Tránh vật cản bằng Improved APF}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[LE,RO]{\footnotesize\textbf{\thepage}}
+  \fancyfoot[LO,RE]{\footnotesize Điều khiển giữ đội hình đa UAV \& Tránh vật cản bằng Improved APF}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% ==================== GIAN DONG, DOAN VAN, CAPTION ====================
+\linespread{1.12}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\makeatletter
+\def\@listi{\leftmargin\leftmargini \topsep 3pt \parsep 1pt \itemsep 2pt}
+\def\@listii{\leftmargin\leftmarginii \topsep 2pt \parsep 0pt \itemsep 1pt}
+\makeatother
+
+\newtcolorbox{keybox}[1]{
+    colback=blue!3!white,
+    colframe=hustnavy,
+    fonttitle=\bfseries\small,
+    title=#1,
+    boxrule=0.7pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=6pt, after skip=6pt
+}
+
+\newtcolorbox{redbox}[1]{
+    colback=red!2!white,
+    colframe=hustred,
+    fonttitle=\bfseries\small,
+    title=#1,
+    boxrule=0.7pt,
+    arc=2pt,
+    left=6pt, right=6pt, top=4pt, bottom=4pt,
+    before skip=6pt, after skip=6pt
+}
+
+% ==========================================================================
+\begin{document}
+
+% ==================== TRANG BIA ====================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+    \draw[line width=2.2pt, color=hustnavy]
+        ($(current page.north west) + (1.8cm,-1.6cm)$)
+        rectangle
+        ($(current page.south east) + (-1.5cm,1.6cm)$);
+    \draw[line width=0.8pt, color=hustred]
+        ($(current page.north west) + (1.98cm,-1.78cm)$)
+        rectangle
+        ($(current page.south east) + (-1.68cm,1.78cm)$);
+\end{tikzpicture}
+
+\vspace*{0.4cm}
+\begin{center}
+    {\fontsize{13}{16}\selectfont \textbf{ĐẠI HỌC BÁCH KHOA HÀ NỘI}}\\[4pt]
+    {\fontsize{14}{17}\selectfont \textbf{\color{hustnavy}TRƯỜNG ĐIỆN -- ĐIỆN TỬ}}\\[4pt]
+    {\fontsize{11.5}{14}\selectfont \textbf{KHOA TỰ ĐỘNG HÓA}}\\[0.7cm]
+
+    \includegraphics[width=2.4cm]{hust-shield.png}\\[0.7cm]
+
+    {\fontsize{18}{22}\selectfont \textbf{\color{hustred}BÁO CÁO BÀI TẬP LỚN}}\\[6pt]
+    {\fontsize{12.5}{16}\selectfont \textbf{\color{hustnavy}HỌC PHẦN: EE4829 -- ĐIỀU KHIỂN NỐI MẠNG}}\\[0.4cm]
+    {\color{hustred}\rule{0.78\textwidth}{1.5pt}}\\[0.75cm]
+
+    {\fontsize{12}{15}\selectfont \textbf{ĐỀ TÀI:}}\\[10pt]
+    {\fontsize{14.5}{20}\selectfont \textbf{\color{hustnavy}
+        ĐIỀU KHIỂN GIỮ ĐỘI HÌNH ĐA UAV VÀ\\
+        TRÁNH VẬT CẢN BẰNG TRƯỜNG THẾ NHÂN TẠO\\
+        CẢI TIẾN (IMPROVED APF)
+    }}\\[12pt]
+
+    \parbox{0.84\textwidth}{\centering\itshape\fontsize{10.5}{14}\selectfont
+        Bài báo cơ sở: Hanlin Sheng, Jie Zhang, Zongyuan Yan, Bingxiong Yin, Shengyi Liu,
+        Tingting Bai, Daobo Wang, ``New multi-UAV formation keeping method based on improved
+        artificial potential field'', Chinese Journal of Aeronautics, vol.~36, no.~11,
+        pp.~249--270, 2023.
+    }\\[1.1cm]
+
+    \begin{tabular}{@{} >{\bfseries}p{4.6cm} p{7.2cm} @{}}
+        Giảng viên hướng dẫn: & TS. Phạm Văn Tuynh \\[5pt]
+        Sinh viên thực hiện:  & 1. Phan Nhật Dũng -- MSSV: 20236130 \\[3pt]
+                              & 2. Đỗ Hiểu Vinh -- MSSV: 20236368 \\[5pt]
+        Mã lớp học phần:      & 173132 \\[5pt]
+        Học kỳ:               & 2026.1 \\[5pt]
+        Công cụ mô phỏng:     & MATLAB / Simulink R2022b
+    \end{tabular}
+
+    \vfill
+    {\fontsize{11}{14}\selectfont \textbf{Hà Nội, tháng 12 năm 2026}}
+\end{center}
+\vspace*{0.1cm}
+\end{titlepage}
+
+% ==================== PHAN DAU (DANH SO LA MA) ====================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+{\setlength{\parskip}{0.5pt}\linespread{1.02}\selectfont
+\tableofcontents
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh mục hình vẽ}
+\listoffigures
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{Danh mục bảng biểu}
+\listoftables
+\clearpage
+}
+
+% ==================== DANH MUC KY HIEU ====================
+\chapter*{Danh mục ký hiệu và chữ viết tắt}
+\addcontentsline{toc}{chapter}{Danh mục ký hiệu và chữ viết tắt}
+
+\small
+\renewcommand{\arraystretch}{1.04}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{9.8cm} >{\centering\arraybackslash}p{2.0cm}}
+\toprule
+\textbf{Ký hiệu / Viết tắt} & \textbf{Ý nghĩa} & \textbf{Đơn vị} \\
+\midrule
+\endhead
+UAV & Phương tiện bay không người lái (Unmanned Aerial Vehicle) & -- \\
+APF & Trường thế nhân tạo (Artificial Potential Field) & -- \\
+Improved APF & Trường thế nhân tạo cải tiến (biến dạng dịch tâm) & -- \\
+LMI & Bất đẳng thức ma trận tuyến tính (Linear Matrix Inequality) & -- \\
+$H_\infty$ & Điều khiển bền vững cực tiểu hóa chuẩn $H_\infty$ & -- \\
+$p_n, p_e, h$ & Tọa độ Bắc (North), Đông (East) và độ cao UAV & m \\
+$V, V_c$ & Vận tốc thực tế và vận tốc đặt & m/s \\
+$\psi, \psi_c$ & Góc hướng thực tế và góc hướng đặt & rad \\
+$h_c$ & Độ cao đặt & m \\
+$\phi_{\max}, \theta_{\max}$ & Góc nghiêng cánh và góc chúi/ngóc cực đại & rad (độ) \\
+$R_{\min}$ & Bán kính lượn cực tiểu & m \\
+$\tau_v$ & Hằng số thời gian kênh vận tốc & s \\
+$\tau_{\psi a}, \tau_{\psi b}$ & Hằng số thời gian kênh góc hướng & s \\
+$\tau_{ha}, \tau_{hb}$ & Hằng số thời gian kênh độ cao & s \\
+$x, y, z$ & Khoảng cách tương đối Leader--Follower (hệ tọa độ Follower) & m \\
+$x_c, y_c, z_c$ & Khoảng cách đội hình đặt theo 3 trục & m \\
+$RD_1, RD_2$ & Vector cự ly chữ V danh định cho $W_1, W_2$ & m \\
+$l, T$ & Chiều dài và thời gian đặc trưng vô thứ nguyên hóa & m, s \\
+$\hat{x}, \hat{y}, \hat{z}, \hat{V}_W, \hat{\psi}_W$ & Biến trạng thái vô thứ nguyên & -- \\
+$K_{X0}, K_X$ & Ma trận độ lợi kênh X trước (vô thứ nguyên) và sau quy đổi (SI) & -- \\
+$K_Y, K_Z$ & Ma trận độ lợi $H_\infty$ kênh góc hướng Y và độ cao Z & -- \\
+$E_1, E_2$ & Điều kiện đầu tích phân cân bằng khởi động không giật & -- \\
+$S, d_s$ & Vector và khoảng dịch tâm trường thế đẩy & m \\
+$J_{\mathrm{mpf}}, \Gamma, \Gamma_0$ & Hàm thế Gaussian biến dạng và hệ số biến dạng góc & -- \\
+$\mathbf{F}_{\mathrm{obs}}, \mathbf{F}_{\mathrm{traj}}, \mathbf{F}$ & Lực đẩy vật cản, vector dẫn đường quỹ đạo và hợp lực & -- \\
+$\sigma, R_{\mathrm{obs}}$ & Bán kính vùng ảnh hưởng an toàn và bán kính vật cản & m \\
+$K_{\mathrm{alert}}$ & Hệ số cảnh báo kích hoạt tránh vật cản & -- \\
+$d_{iv}, d_{it}$ & Khoảng cách hình chiếu theo hướng bay và theo quỹ đạo & m \\
+$\Delta X_{\mathrm{crit}}$ & Ngưỡng khoảng cách tới hạn giữa hai vật cản liên tiếp & m \\
+$\mathrm{mode}$ & Cờ chế độ: $0$ (giữ đội hình $H_\infty$), $1$ (tránh vật cản APF) & -- \\
+Chỉ số $L, W_1, W_2$ & Leader và hai Follower ($W_1, W_2$) & -- \\
+\bottomrule
+\end{longtable}
+\normalsize
+\renewcommand{\arraystretch}{1.15}
+
+% ==================== LOI NOI DAU ====================
+\chapter*{Lời nói đầu và đặt vấn đề}
+\addcontentsline{toc}{chapter}{Lời nói đầu và đặt vấn đề}
+
+\section*{1. Bối cảnh và vấn đề nghiên cứu}
+Trong bài toán điều khiển hệ đa tác tử và điều khiển nối mạng \cite{tuynh_ee4829,mesbahi2010}, đội hình đa UAV được ứng dụng rộng rãi cho giám sát, tìm kiếm cứu nạn và truyền thông \cite{beard2012}. Tuy nhiên, \textbf{UAV cánh cố định} ($V \in [20; 70]\text{ m/s}$) khó giữ đội hình và né vật cản hơn quadrotor do ba ràng buộc vật lý \cite{sheng2023}: (i) không thể bay lơ lửng; (ii) bán kính lượn lớn ($R_{\min} = V_0^2/(g\tan\phi_{\max}) \approx 216{,}2\text{ m}$ ở $V_0=35\text{ m/s}, \phi_{\max}=30^\circ$, lớn hơn cự ly đội hình $100\text{ m}$); và (iii) vòng lái tự động (Autopilot) có độ trễ bậc nhất và bậc hai.
+
+Trong các phương pháp điều khiển đội hình \cite{ahn2020}, cấu trúc \textbf{Leader--Follower} đơn giản và tiết kiệm băng thông nhất nhưng dễ sai số lớn nếu dùng thuần túy APF cổ điển \cite{khatib1986}. Công trình của Hanlin Sheng và cộng sự (\textit{Chinese Journal of Aeronautics}, 2023) \cite{sheng2023} giải quyết bằng kiến trúc lai: \textbf{điều khiển bền vững $H_\infty$ (LMI)} giữ đội hình 3 kênh kết hợp \textbf{Improved APF} tránh vật cản và chuyển mạch mượt.
+
+\section*{2. Mục tiêu và phạm vi thực hiện}
+Thực hiện trong khuôn khổ học phần \textbf{EE4829 -- Điều khiển nối mạng (2026.1)}, báo cáo tập trung vào bốn mục tiêu trên nền tảng \textbf{MATLAB/Simulink R2022b}:
+\begin{enumerate}
+    \item Thiết lập mô hình động học đội hình chữ V 3 UAV, hệ tọa độ tương đối và dạng không gian trạng thái vô thứ nguyên 3 kênh.
+    \item Trình bày thiết kế $H_\infty$ LMI, chẩn đoán lỗi mất ổn định kênh X và ánh xạ thứ nguyên $K_X$ kèm khởi động không giật (\emph{Bumpless Start}).
+    \item Triển khai Improved APF, làm rõ mâu thuẫn $K_{\mathrm{alert}}$ ($0{,}75$ vs $>1$), ngưỡng khoảng cách tới hạn $\Delta X_{\mathrm{crit}}$ và chuyển mạch \emph{Bumpless Anti-windup}.
+    \item Kiểm chứng định lượng đủ 3 nhóm kịch bản Mục 5.1 (4 kịch bản), Mục 5.2.1 (1 UAV -- 3 vật cản) và Mục 5.2.2 (3 UAV -- Case 1 \& Case 2).
+\end{enumerate}
+
+\clearpage
+
+% ==================== PHAN NOI DUNG (DANH SO A RAP) ====================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ==========================================================================
+% CHUONG 1
+% ==========================================================================
+\chapter{Mô hình toán học hệ thống đội hình đa UAV}
+
+\section{Cấu trúc đội hình Leader--Follower và giả thiết mô hình}
+Hệ thống gồm 3 UAV cánh cố định trong không gian 3D: một \textbf{Leader} ($L$) quảng bá trạng thái tới hai \textbf{Follower} ($W_1, W_2$); giữa hai Follower không cần trao đổi thông tin chéo khi giữ đội hình. Đội hình danh định là \textbf{chữ V đối xứng} cùng độ cao (Bảng 1--2 bài báo \cite{sheng2023}):
+\begin{itemize}
+    \item $W_1$ (cánh trái phía sau): $RD_1 = [x_{c1};\, y_{c1};\, z_{c1}]^\top = [100;\, +100;\, 0]^\top\text{ m}$.
+    \item $W_2$ (cánh phải phía sau): $RD_2 = [x_{c2};\, y_{c2};\, z_{c2}]^\top = [100;\, -100;\, 0]^\top\text{ m}$.
+\end{itemize}
+Ba giả thiết chuẩn: (1) UAV là chất điểm khối lượng không đổi; (2) hệ tọa độ Bắc--Đông--Độ cao (NEU) là quán tính; (3) mỗi UAV đã có vòng lái tự động (Autopilot) ổn định nhận ba lệnh vòng ngoài $V_c, \psi_c, h_c$.
+
+\section{Mô hình dẫn đường Autopilot và ràng buộc bao bay vật lý}
+Theo Eqs.~(1), (4)--(5) của \cite{sheng2023}, động học dẫn đường mỗi UAV gồm 5 phương trình vi phân:
+\begin{equation}
+\begin{cases}
+\dot{p}_n = V \cos \psi, \qquad \dot{p}_e = V \sin \psi, \qquad \dot{V} = \dfrac{1}{\tau_v}(V_c - V), \\[6pt]
+\ddot{\psi} = -\left(\dfrac{1}{\tau_{\psi a}} + \dfrac{1}{\tau_{\psi b}}\right)\dot{\psi} - \dfrac{1}{\tau_{\psi a}\tau_{\psi b}}(\psi - \psi_c), \\[6pt]
+\ddot{h} = -\left(\dfrac{1}{\tau_{ha}} + \dfrac{1}{\tau_{hb}}\right)\dot{h} - \dfrac{1}{\tau_{ha}\tau_{hb}}(h - h_c).
+\end{cases}
+\label{eq:uav_model}
+\end{equation}
+Hàm truyền 3 kênh Autopilot tương ứng là:
+\begin{equation}
+G_V(s) = \frac{1}{\tau_v s + 1}, \qquad
+G_\psi(s) = \frac{1}{(\tau_{\psi a} s + 1)(\tau_{\psi b} s + 1)}, \qquad
+G_h(s) = \frac{1}{(\tau_{ha} s + 1)(\tau_{hb} s + 1)}.
+\label{eq:autopilot_tf}
+\end{equation}
+Ràng buộc bao bay vật lý (Eq.~2 bài báo) và giới hạn tại tốc độ hành trình $V_0 = 35\text{ m/s}$ ($g = 9{,}81\text{ m/s}^2$, $\phi_{\max} = 30^\circ$, $\theta_{\max} = 15^\circ$):
+\begin{equation}
+V_{\min} \le V \le V_{\max}, \quad |\dot{V}| \le a_{\max}, \quad
+|\dot{\psi}| \le \frac{g\tan\phi_{\max}}{V} \approx 0{,}1618\text{ rad/s}, \quad
+|\dot{h}| \le V\tan\theta_{\max} \approx 9{,}38\text{ m/s},
+\label{eq:flight_envelope}
+\end{equation}
+cho bán kính lượn cực tiểu $R_{\min} = V_0^2/(g\tan\phi_{\max}) \approx 216{,}2\text{ m}$. Các tham số động học và bao bay nêu tại Bảng~\ref{tab:uav_params}.
+
+\begin{table}[htbp]
+\centering
+\caption{Tham số động học Autopilot (Bảng 3 bài báo \cite{sheng2023}) và giới hạn bao bay UAV.}
+\label{tab:uav_params}
+\small
+\begin{tabular}{@{} l c c l @{}}
+\toprule
+\textbf{Tham số} & \textbf{Ký hiệu} & \textbf{Giá trị} & \textbf{Ghi chú} \\
+\midrule
+Hằng số thời gian vận tốc & $\tau_v$ & $3{,}0\text{ s}$ & Bậc 1 \\
+Hằng số thời gian góc hướng & $\tau_{\psi a},\, \tau_{\psi b}$ & $1{,}0\text{ s},\, 1{,}0\text{ s}$ & Bậc 2 \\
+Hằng số thời gian độ cao & $\tau_{ha},\, \tau_{hb}$ & $0{,}4\text{ s},\, 2{,}5\text{ s}$ & Bậc 2 \\
+Vận tốc hành trình / Dải bay & $V_0$ / $[V_{\min}, V_{\max}]$ & $35\text{ m/s}$ / $[20;\,70]\text{ m/s}$ & Chống thất tốc và quá tốc \\
+Gia tốc dọc cực đại & $a_{\max}$ & $5\text{ m/s}^2$ & Giới hạn bao bay Eq.~(2) \\
+Góc nghiêng / chúi cực đại & $\phi_{\max},\, \theta_{\max}$ & $30^\circ,\, 15^\circ$ & $|\dot{\psi}|\le 0{,}1618\text{ rad/s}$, $|\dot{h}|\le 9{,}38\text{ m/s}$ \\
+Bán kính lượn cực tiểu & $R_{\min}$ & $216{,}2\text{ m}$ & Tại $V_0 = 35\text{ m/s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Động học tương đối trong hệ tọa độ gắn thân Follower}
+Chiếu sai lệch vị trí quán tính sang hệ tọa độ gắn mũi Follower $(x, y)$ quay góc $\psi_W$:
+\begin{equation}
+\begin{bmatrix} x \\ y \end{bmatrix}
+=
+\begin{bmatrix}
+\cos\psi_W & \sin\psi_W \\
+-\sin\psi_W & \cos\psi_W
+\end{bmatrix}
+\begin{bmatrix} p_{nL} - p_{nW} \\ p_{eL} - p_{eW} \end{bmatrix},
+\qquad z = h_W - h_L.
+\label{eq:coord_rot}
+\end{equation}
+Lấy đạo hàm theo thời gian và kết hợp~\eqref{eq:uav_model} thu được động học tương đối phi tuyến (Eq.~3 bài báo \cite{sheng2023}):
+\begin{equation}
+\dot{x} = V_L \cos(\psi_L - \psi_W) - V_W + y \dot{\psi}_W, \qquad
+\dot{y} = V_L \sin(\psi_L - \psi_W) - x \dot{\psi}_W, \qquad
+\dot{z} = \eta = \dot{h}_W - \dot{h}_L.
+\label{eq:rel_kinematics}
+\end{equation}
+
+\section{Tuyến tính hóa, vô thứ nguyên hóa và phân rã 3 kênh}
+Tuyến tính hóa quanh trạng thái bay bằng thẳng đều ($\psi_{L0}=\psi_{W0}=\psi_0$, $V_{L0}=V_{W0}=V_0$, $h_{L0}=h_{W0}=h_0$, $\dot{\psi}_{W0}=0$) bằng xấp xỉ Taylor bậc nhất, sau đó chuẩn hóa theo chiều dài và thời gian đặc trưng:
+\begin{equation}
+l = \sqrt{x_c^2 + y_c^2} = 100\sqrt{2} \approx 141{,}42\text{ m}, \qquad
+T = \frac{l}{V_0} \approx 4{,}0406\text{ s}, \qquad \hat{t} = \frac{t}{T},
+\label{eq:char_scales}
+\end{equation}
+với các biến vô thứ nguyên $\hat{x}=(x-x_c)/l$, $\hat{y}=(y-y_c)/l$, $\hat{z}=(z-z_c)/l$, $\hat{V}_W=(V_W-V_L)/V_0$, $\hat{\psi}_W=\psi_W-\psi_L$, $\hat{\eta}=\dot{z}/V_0$. Đặt $x_c=l\cos\alpha$, $y_c=l\sin\alpha$ ($\alpha=\pm 45^\circ$), hệ 7 biến $\mathbf{X}=[\hat{x},\hat{V}_W \mid \hat{y},\hat{\psi}_W,\dot{\hat{\psi}}_W \mid \hat{z},\hat{\eta}]^\top$ tách thành 3 kênh con (Eqs.~10--14 bài báo, Bảng~\ref{tab:channels_ss} và Hình~\ref{fig:statespace_3ch}), trong đó $\hat{\tau}_v=\tau_v/T$, $\hat{a}_\psi=T(1/\tau_{\psi a}+1/\tau_{\psi b})$, $\hat{b}_\psi=T^2/(\tau_{\psi a}\tau_{\psi b})$, $\hat{a}_h=T(1/\tau_{ha}+1/\tau_{hb})$, $\hat{b}_h=T^2/(\tau_{ha}\tau_{hb})$.
+
+\begin{table}[htbp]
+\centering
+\caption{Phân rã hệ không gian trạng thái 7 biến vô thứ nguyên thành 3 kênh điều khiển.}
+\label{tab:channels_ss}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{6.2cm} >{\raggedright\arraybackslash}p{3.6cm} @{}}
+\toprule
+\textbf{Kênh} & \textbf{Trạng thái} & \textbf{Phương trình chuẩn hóa} & \textbf{Điều khiển \& Nhiễu} \\
+\midrule
+X (Vận tốc) & $[\hat{x},\, \hat{V}_W]^\top$ &
+$\mathrm{d}\hat{x}/\mathrm{d}\hat{t} = -\hat{V}_W + \sin\alpha\cdot\dot{\hat{\psi}}_W$;\; $\mathrm{d}\hat{V}_W/\mathrm{d}\hat{t} = (-\hat{V}_W+\hat{u}_X)/\hat{\tau}_v$ &
+$\hat{u}_X = (V_{Wc}-V_L)/V_0$\newline $w_X = [x_c, V_L, \dot{\psi}_W]^\top$ \\[5pt]
+Y (Hướng) & $[\hat{y},\, \hat{\psi}_W,\, \dot{\hat{\psi}}_W]^\top$ &
+$\mathrm{d}\hat{y}/\mathrm{d}\hat{t} = -\hat{\psi}_W - \cos\alpha\cdot\dot{\hat{\psi}}_W$;\; $\ddot{\hat{\psi}}_W = -\hat{a}_\psi\dot{\hat{\psi}}_W - \hat{b}_\psi\hat{\psi}_W + \hat{b}_\psi\hat{u}_Y$ &
+$\hat{u}_Y = \psi_{Wc}-\psi_L$\newline $w_Y = [y_c, \psi_L]^\top$ \\[5pt]
+Z (Độ cao) & $[\hat{z},\, \hat{\eta}]^\top$ &
+$\mathrm{d}\hat{z}/\mathrm{d}\hat{t} = \hat{\eta}$;\; $\mathrm{d}\hat{\eta}/\mathrm{d}\hat{t} = -\hat{a}_h\hat{\eta} - \hat{b}_h\hat{z} + \hat{b}_h\hat{u}_Z$ &
+$\hat{u}_Z = (h_{Wc}-h_{Lc})/l$\newline $w_Z = [h_{Lc}, z_c]^\top$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.84\textwidth]{vsc_statespace_3ch.png}
+    \caption{Mô hình không gian trạng thái vô thứ nguyên 3 kênh X, Y, Z \cite{sheng2023}.}
+    \label{fig:statespace_3ch}
+\end{figure}
+
+\begin{keybox}{Chiến lược tách kênh tuần tự}
+Kênh Z độc lập hoàn toàn với mặt phẳng ngang X--Y. Trong mặt phẳng ngang, $\dot{\psi}_W$ của kênh Y ghép chéo sang kênh X qua $+\sin\alpha\cdot\dot{\hat{\psi}}_W$; do đó thiết kế $H_\infty$ cho kênh Y, Z trước rồi xem $\dot{\psi}_W$ là nhiễu ngoài $w_X$ khi thiết kế kênh X.
+\end{keybox}
+
+% ==========================================================================
+% CHUONG 2
+% ==========================================================================
+\chapter{Thiết kế bộ điều khiển giữ đội hình bền vững $H_\infty$ và hiện thực hóa}
+
+\section{Mở rộng tích phân và tổng hợp $H_\infty$ bằng LMI}
+Định nghĩa sai số $e_x=x_c-x$, $e_y=y_c-y$, $e_z=z_c-z$, $e_\psi=\psi_L-\psi_W$, $e_v=V_L-V_W$ và mở rộng 5 khâu tích phân để triệt tiêu sai số xác lập (Eqs.~16, 26, 31 bài báo \cite{sheng2023}):
+\begin{align}
+\mathbf{x}_X &= [x,\; {\textstyle\int} e_x\,\mathrm{d}t,\; V_W,\; {\textstyle\int} e_v\,\mathrm{d}t]^\top \to u_X = V_{Wc}, \\
+\mathbf{x}_Y &= [y,\; {\textstyle\int} e_y\,\mathrm{d}t,\; \psi_W,\; {\textstyle\int} e_\psi\,\mathrm{d}t,\; \dot{\psi}_W]^\top \to u_Y = \psi_{Wc}, \\
+\mathbf{x}_Z &= [z,\; \eta,\; {\textstyle\int} e_z\,\mathrm{d}t]^\top \to u_Z = h_{Wc}.
+\end{align}
+Với mỗi kênh $i \in \{X, Y, Z\}$ có dạng $\dot{\mathbf{x}}_i = A_i\mathbf{x}_i + B_{1i}w_i + B_{2i}u_i$, $\mathbf{z}_i = C_{1i}\mathbf{x}_i + D_{11i}w_i + D_{12i}u_i$, mục tiêu là tìm phản hồi $u_i = K_i\mathbf{x}_i$ ổn định hóa hệ kín và cực tiểu hóa chuẩn $\|T_{\mathbf{z}_i w_i}(s)\|_\infty < \gamma = \sqrt{\rho}$ \cite{zhou1998}. Theo Định lý 1 (Eqs.~20--24 bài báo), bài toán tối ưu lồi LMI giải bằng \texttt{mincx} là:
+\begin{equation}
+\min_{X, W, \rho} \rho \quad \text{s.t.} \quad X = X^\top > 0, \quad
+\begin{bmatrix}
+\mathrm{He}(A_i X + B_{2i} W) & B_{1i} & (C_{1i} X + D_{12i} W)^\top \\
+B_{1i}^\top & -I & D_{11i}^\top \\
+C_{1i} X + D_{12i} W & D_{11i} & -\rho I
+\end{bmatrix} < 0,
+\label{eq:lmi_hinf}
+\end{equation}
+với $\mathrm{He}(M)=M+M^\top$, cho nghiệm phản hồi $K_i = W^\star (X^\star)^{-1}$. Các ma trận công bố tại Eq.~(48) bài báo liệt kê ở Bảng~\ref{tab:hinf_gains}.
+
+\begin{table}[htbp]
+\centering
+\caption{Ma trận độ lợi phản hồi $H_\infty$ công bố tại phương trình (48) bài báo \cite{sheng2023}.}
+\label{tab:hinf_gains}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} l c >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.9cm} c @{}}
+\toprule
+\textbf{Kênh} & \textbf{Bậc} & \textbf{Vector trạng thái} & \textbf{Ma trận độ lợi Eq.~(48)} & \textbf{Lệnh ra} \\
+\midrule
+X & 4 & $[\hat{x},\, \int\hat{e}_x\,\mathrm{d}\hat{t},\, \hat{V}_W,\, \int\hat{e}_v\,\mathrm{d}\hat{t}]^\top$ & $K_{X0} = [3{,}98,\; -1{,}57,\; -0{,}23,\; -0{,}79]$ & $\Delta V_c$ \\
+Y & 5 & $[y,\, \int e_y\,\mathrm{d}t,\, \psi_W,\, \int e_\psi\,\mathrm{d}t,\, \dot{\psi}_W]^\top$ & $K_Y = [0{,}01,\; -5{,}00,\; -400{,}0,$ \newline \hspace*{0.7cm} $100{,}0,\; -100{,}0]$ & $\Delta\psi_c$ \\
+Z & 3 & $[z,\, \eta,\, \int e_z\,\mathrm{d}t]^\top$ & $K_Z = [-32{,}31,\; -6{,}51,\; 33{,}07]$ & $\Delta h_c$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Chẩn đoán lỗi mất ổn định kênh X và ánh xạ thứ nguyên $K_X$}
+Trên mô hình cơ sở \texttt{Improved\_APF\_R2022b.slx} (1 Leader, 1 Follower, chưa có APF), áp dụng trực tiếp $K_{X0}$ (thiết kế vô thứ nguyên) vào tín hiệu có thứ nguyên vật lý làm độ lợi vị trí tăng gấp $T \approx 4{,}04$ lần và tích phân gấp $T^2 \approx 16{,}33$ lần. Cặp cực kín nằm bên phải trục ảo ($s = +0{,}034 \pm 1{,}05i$), gây lệnh đầu $V_c(0) = 433\text{ m/s}$, vận tốc dao động $-380 \dots +540\text{ m/s}$ và phân kỳ sau $\sim 220\text{--}250\text{ s}$.
+
+Viết lại luật điều khiển $\hat{u}_X = K_{X0}\hat{\mathbf{x}}_X$ theo biến SI ($V_c - V_L = V_0 \hat{u}_X$, $\hat{t} = t/T$):
+\begin{equation}
+K_X = V_0 K_{X0} \odot \left[\frac{1}{l},\; \frac{1}{l\,T},\; \frac{1}{V_0},\; \frac{1}{V_0\,T}\right]
+= K_{X0} \odot \left[\frac{1}{T},\; \frac{1}{T^2},\; 1,\; \frac{1}{T}\right].
+\label{eq:kx_scaling}
+\end{equation}
+Kết quả quy đổi nêu ở Bảng~\ref{tab:kx_mapping} và vị trí cực trước/sau quy đổi thể hiện trên Hình~\ref{fig:splane_kx}.
+
+\begin{table}[htbp]
+\centering
+\caption{Hệ số quy đổi thứ nguyên và giá trị ma trận $K_X$ trước/sau ánh xạ.}
+\label{tab:kx_mapping}
+\small
+\begin{tabular}{@{} c c c c c @{}}
+\toprule
+\textbf{Phần tử} & \textbf{Biến Simulink (SI)} & \textbf{Hệ số quy đổi} & \textbf{$K_{X0}$ (Eq.~48)} & \textbf{$K_X$ (SI)} \\
+\midrule
+$K_X(1)$ & $x$ (m) & $V_0 / l = 1/T \approx 0{,}2475\text{ s}^{-1}$ & $+3{,}98$ & $+0{,}98500$ \\
+$K_X(2)$ & $\int e_x\,\mathrm{d}t$ (m$\cdot$s) & $V_0 / (lT) = 1/T^2 \approx 0{,}06125\text{ s}^{-2}$ & $-1{,}57$ & $-0{,}09616$ \\
+$K_X(3)$ & $V_W$ (m/s) & $V_0 / V_0 = 1{,}0$ & $-0{,}23$ & $-0{,}23000$ \\
+$K_X(4)$ & $\int e_v\,\mathrm{d}t$ (m) & $1 / T \approx 0{,}2475\text{ s}^{-1}$ & $-0{,}79$ & $-0{,}19552$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.76\textwidth]{vsc_splane_kx.png}
+    \caption{Cực vòng kín kênh X trước ($+0{,}034 \pm 1{,}05i$, mất ổn định) và sau quy đổi ($-0{,}134 \pm 0{,}455i$, tức $-0{,}54 \pm 1{,}84i$ theo thời gian chuẩn hóa).}
+    \label{fig:splane_kx}
+\end{figure}
+
+\begin{redbox}{{Lý do chỉ quy đổi $K_X$, giữ nguyên $K_Y$ và $K_Z$}}
+Quy đổi cả $K_Y$ theo $(l, T)$ làm kênh ngang tụt độ lợi, độ lệch $y$ vọt tới $\sim 448\text{ m}$ khi rẽ $+60^\circ$. Giữ nguyên $K_Y, K_Z$ kết hợp $K_X$ quy đổi giúp bám ổn định toàn bộ Mục~5.1 (sai số độ cao cực đại $0{,}121\text{ m}$, khớp bài báo $0{,}12\text{ m}$).
+\end{redbox}
+
+\section{Khởi động không giật (\emph{Bumpless Start}) và bao bay Simulink}
+Ba bước xử lý để hai Follower hoạt động độc lập và không phát xung giả tại $t = 0$:
+\begin{enumerate}
+    \item \textbf{Tag truyền thông toàn cục:} Chuyển \texttt{Goto5 (Psi\_L)} và \texttt{Goto6 (V\_L)} sang \texttt{global}; giữ \texttt{local} cho các tag nội bộ riêng của từng Follower.
+    \item \textbf{Hàm truyền có điều kiện đầu:} Thay 6 khối \texttt{Transfer Fcn} bằng \emph{Transfer Fcn with initial outputs}, đặt $Y_0 = U_0 = V_0$ ($35\text{ m/s}$), $0\text{ rad}$ và $h_0$ ($200/400\text{ m}$).
+    \item \textbf{Cân bằng tích phân \texttt{Integrator2} ($E_1, E_2$):} Đặt điều kiện đầu để ngõ ra $H_\infty$ tại $t=0$ bằng $0$, triệt tiêu xung $V_c(0)=433\text{ m/s}$ và cú tụt $x=-20\text{ m}$:
+    \begin{equation}
+    E_i = \left[-\frac{K_X(1)\,x_{0,i} + K_X(3)\,V_0}{K_X(2)},\;\; -\frac{K_Y(1)\,y_{0,i}}{K_Y(2)},\;\; 0,\;\; 0,\;\; 0\right]^\top,
+    \label{eq:bumpless_ic}
+    \end{equation}
+    cho $E_1=[940{,}62;\,+0{,}2;\,0;\,0;\,0]^\top$ và $E_2=[940{,}62;\,-0{,}2;\,0;\,0;\,0]^\top$ ở Mục~5.1.
+\end{enumerate}
+Ràng buộc bao bay~\eqref{eq:flight_envelope} được cài bằng \texttt{Saturation} ($[20;\,70]\text{ m/s}$) và \texttt{Rate Limiter} ($\pm 5\text{ m/s}^2$, $\pm 9{,}38\text{ m/s}$, $\pm 0{,}1618\text{ rad/s}$) trước hàm truyền Autopilot; các lệnh cơ động Mục~5.1 dùng dạng dốc trơn nằm trong bao bay để tránh cuộn tích phân.
+
+% ==========================================================================
+% CHUONG 3
+% ==========================================================================
+\chapter{Thuật toán tránh vật cản Improved APF và điều khiển phối hợp đội hình}
+
+\section{Trường thế đẩy biến dạng dịch tâm (Morphing Potential Field)}
+APF cổ điển \cite{khatib1986} kém hiệu quả với UAV cánh cố định vì vùng đẩy đối xứng tròn phản ứng muộn (không đủ $R_{\min}\approx 216{,}2\text{ m}$), bỏ qua hướng bay và dễ kẹt cực trị địa phương khi đối đầu. Improved APF \cite{sheng2023} khắc phục bằng cách dịch tâm trường đẩy ngược chiều vận tốc $\hat{\mathbf{v}}_i = \mathbf{v}_i/\|\mathbf{v}_i\|$ một đoạn $d_s < R_{\min}$ (Eqs.~38--39):
+\begin{equation}
+\mathbf{S} = -d_s\,\hat{\mathbf{v}}_i, \qquad d_s = 0{,}5\,R_{\min}, \qquad R_{\min} = \frac{\|\mathbf{v}_i\|^2}{g \tan\phi_{\max}}.
+\label{eq:shift_center}
+\end{equation}
+Với vật cản $k$ tâm $\mathbf{p}_{\mathrm{obs},k}$, bán kính $R_{\mathrm{obs},k}$, vùng an toàn $\sigma_k = 1{,}3 R_{\mathrm{obs},k}$, vector $\mathbf{d}_c = \mathbf{p}_{\mathrm{obs},k} - \mathbf{p}_i + \mathbf{S}$ và góc $\eta = \angle(\mathbf{d}_c, \hat{\mathbf{v}}_i)$, hàm thế Gaussian biến dạng và hệ số góc $\Gamma$ (Eqs.~36--37) là:
+\begin{equation}
+J_{\mathrm{mpf},k} = K_{\mathrm{mpf}}\exp\!\left(-\Gamma\left(\frac{\|\mathbf{d}_c\|}{\sigma_k}\right)^2\right), \qquad
+\Gamma = (1-\Gamma_0)\sin^2\eta + \Gamma_0,
+\label{eq:jmpf}
+\end{equation}
+\begin{equation}
+\Gamma_0 =
+\begin{cases}
+\left(\dfrac{\sigma_k}{\sigma_k + R_{\min} - d_s}\right)^2, & \cos\eta > 0 \; (\text{phía trước}), \\[8pt]
+\left(\dfrac{\sigma_k}{\sigma_k + d_s}\right)^2, & \cos\eta \le 0 \; (\text{phía sau}).
+\end{cases}
+\label{eq:gamma0}
+\end{equation}
+Hệ số $\Gamma_0$ kéo dãn vùng cảnh báo phía trước mũi UAV và thu hẹp vùng đẩy sau khi vượt vật cản. Lực đẩy giải tích (Eq.~40) thu được từ gradient âm của~\eqref{eq:jmpf}:
+\begin{equation}
+\mathbf{F}_{\mathrm{obs},k} = -J_{\mathrm{mpf},k}\cdot\frac{2}{\sigma_k^2}\left[\mathbf{d}_c - (1-\Gamma_0)\cos\eta\,\|\mathbf{d}_c\|\,\hat{\mathbf{v}}_i\right].
+\label{eq:fobs}
+\end{equation}
+
+\section{Trường vector dẫn đường quỹ đạo và thoát cực trị địa phương}
+Vector dẫn đường bám đường thẳng tham chiếu qua $\mathbf{p}_{\mathrm{traj}}$ với góc phương vị $\xi_{\mathrm{traj}}$ và độ lệch ngang $e_\perp = (p_{i,x}-p_{\mathrm{traj},x})\sin\xi_{\mathrm{traj}} - (p_{i,y}-p_{\mathrm{traj},y})\cos\xi_{\mathrm{traj}}$ (Eq.~41):
+\begin{equation}
+\Delta\xi = \frac{2}{\pi}\,\xi_{\max}\arctan\!\left(\frac{K_{\mathrm{traj}}}{R_{\mathrm{obj}}}\,e_\perp\right), \qquad
+\mathbf{F}_{\mathrm{traj}} = [\cos(\xi_{\mathrm{traj}}+\Delta\xi),\; \sin(\xi_{\mathrm{traj}}+\Delta\xi)]^\top,
+\label{eq:ftraj}
+\end{equation}
+với $\xi_{\max}=\pi/3$, $R_{\mathrm{obj}}=100\text{ m}$. Hợp lực tổng và lệnh góc hướng mở pha liên tục tránh nhảy bậc $\pm 2\pi$ (Eqs.~44--46):
+\begin{equation}
+\mathbf{F} = \sum_{k\in\mathcal{A}_i}\mathbf{F}_{\mathrm{obs},k} + \frac{K_{\mathrm{Fl}}}{\sigma_{\max}}\,\mathbf{F}_{\mathrm{traj}}, \qquad
+\psi_c = \psi + \operatorname{wrapToPi}\!\bigl(\operatorname{atan2}(F_y, F_x) - \psi\bigr),
+\label{eq:f_total}
+\end{equation}
+trong đó $\sigma_{\max}=\max_k\sigma_k$. Khi kẹt đối đầu ($\|\mathbf{F}\|<10^{-5}$ hoặc $\mathbf{F}\cdot\hat{\mathbf{v}}_i < -0{,}999\|\mathbf{F}\|$), áp dụng lực phá đối xứng (Eq.~47) với $a=0{,}8$, $b=1{,}2$ và $F_{\mathrm{rep}}=\max(\|\sum\mathbf{F}_{\mathrm{obs},k}\|, 10^{-3})$:
+\begin{equation}
+\mathbf{F}_{\mathrm{esc}} = [a\,F_{\mathrm{rep}}\cos\psi,\; b\,F_{\mathrm{rep}}\sin\psi]^\top + \delta_\perp[-\sin\psi,\; \cos\psi]^\top,
+\label{eq:escape}
+\end{equation}
+cộng vi nhiễu ngang $\delta_\perp = 0{,}05\,F_{\mathrm{rep}}$ nếu $|\sin\psi| < 10^{-3}$ để thoát thế thẳng hàng trên trục X.
+
+\section{Điều khiển phối hợp, hệ số $K_{\mathrm{alert}}$ và chuyển mạch mượt}
+Mỗi UAV tự xác định cờ $\mathrm{mode}_i \in \{0, 1\}$ cho từng vật cản qua hai hình chiếu $\mathbf{d}_{\mathrm{obs}} = \mathbf{p}_i - \mathbf{p}_{\mathrm{obs},k}$ (Eqs.~42--43):
+\begin{align}
+\text{Vào tránh } (\mathrm{mode}_i = 1): &\quad -K_{\mathrm{alert}}(R_{\min}+\sigma_k) < d_{iv} < 0 \;\;\text{và}\;\; d_{it} \le \sigma_k, \label{eq:enter_mode} \\
+\text{Thoát tránh } (\mathrm{mode}_i = 0): &\quad d_{it} > \sigma_k, \label{eq:exit_mode}
+\end{align}
+với $d_{iv} = \hat{\mathbf{v}}_i^\top\mathbf{d}_{\mathrm{obs}}$, $d_{it} = \hat{\mathbf{t}}_{\mathrm{traj}}^\top\mathbf{d}_{\mathrm{obs}}$. Ba cơ chế cốt lõi (sơ đồ ở Hình~\ref{fig:arch_hierarchy}, Chương~4):
+\begin{enumerate}
+    \item \textbf{Chỉ ngắt kênh góc hướng Y:} Kênh X (vận tốc) và Z (độ cao) giữ nguyên $H_\infty$ bám Leader; khi $\mathrm{mode}_i=1$, lệnh $\psi_c$ chuyển sang $\psi_{c,\mathrm{APF}}$ bám quỹ đạo ảo song song ($Y=-100\text{ m}$ cho $W_1$, $Y=+100\text{ m}$ cho $W_2$).
+    \item \textbf{Chuyển mạch \emph{Bumpless Anti-windup}:} Khi $\mathrm{mode}_i=1$, ép tích phân kênh Y bám trạng thái cân bằng ($0{,}002\,Y$ và $4{,}01\,\psi_W+\dot{\psi}_W$) để tránh xoay $\pm 360^\circ$ khi về đội hình; khi $\mathrm{mode}_i=0$, giới hạn mềm $[-15;\,+35]$ (kênh X) và $0{,}65\tanh(\Delta\psi/0{,}65)$ (kênh Y). Cờ vật cản cập nhật qua \texttt{Unit Delay} ($T_s=0{,}02\text{ s}$).
+    \item \textbf{Mâu thuẫn $K_{\mathrm{alert}}$ và ngưỡng $\Delta X_{\mathrm{crit}}$:} Bảng 5 bài báo \cite{sheng2023} ghi $K_{\mathrm{alert}}=0{,}75$ nhưng văn bản sau Eq.~(43) đòi hỏi $K_{\mathrm{alert}}>1$. Ở Mục~5.2.1 ($\sigma=195\text{ m}$), $0{,}75$ chỉ cho cự ly cảnh báo $\approx 308\text{ m}$ (quá trễ), còn $1{,}50$ cho $\approx 617\text{ m}$ (an toàn). Ở Mục~5.2.2 ($\sigma=130\text{ m}$), chọn $K_{\mathrm{alert}}=1{,}25$ tạo ngưỡng tới hạn giữa hai vật cản:
+    \begin{equation}
+    \Delta X_{\mathrm{crit}} = K_{\mathrm{alert}}(R_{\min}+\sigma) + \sigma = 1{,}25(216{,}2+130)+130 \approx 563\text{ m}.
+    \label{eq:dx_crit}
+    \end{equation}
+    Khi $\Delta X > \Delta X_{\mathrm{crit}}$ (Case~1: $600\text{ m}$), Leader kịp tắt về $\mathrm{mode}=0$ giữa hai vật cản; khi $\Delta X < \Delta X_{\mathrm{crit}}$ (Case~2: $350\text{ m}$), toàn đội hình giữ $\mathrm{mode}=1$ liên tục chống đóng/ngắt lặp (\emph{chattering}).
+\end{enumerate}
+
+% ==========================================================================
+% CHUONG 4
+% ==========================================================================
+\chapter{Xây dựng chương trình mô phỏng trên MATLAB/Simulink}
+
+\section{Kiến trúc mã nguồn và sơ đồ khối Simulink}
+Hệ thống mô phỏng trên \textbf{MATLAB/Simulink R2022b} dùng đường dẫn tương đối tự động (\texttt{fileparts(mfilename( 'fullpath'))}), gồm 3 phân hệ tương ứng Mục~5 bài báo:
+\begin{itemize}
+    \item \textbf{Mục 5.1 (Giữ đội hình 3 UAV):} \texttt{params\_51.m}, \texttt{build\_51.m}, \texttt{Formation\_51.slx}, \texttt{run\_51.m}.
+    \item \textbf{Mục 5.2.1 (1 UAV né 3 vật cản):} \texttt{APF\_Guidance.m}, \texttt{params\_521.m}, \texttt{apf\_single.m}.
+    \item \textbf{Mục 5.2.2 (3 UAV phối hợp):} \texttt{params\_52.m}, \texttt{build\_52.m}, \texttt{Formation\_APF\_52.slx}, \texttt{run\_52.m}, hoạt ảnh trực quan \texttt{play\_visual\_52.m} và tập lệnh tổng hợp \texttt{run\_all.m}.
+\end{itemize}
+Kiến trúc phân cấp, sơ đồ khối Simulink thực tế (dựng tự động từ \texttt{Improved\_APF\_R2022b.slx}) và cửa sổ mô phỏng trực quan tại $t=125{,}0\text{ s}$ thể hiện ở Hình~\ref{fig:arch_hierarchy}--\ref{fig:live_sim}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.84\textwidth]{vsc_arch_hierarchy.png}
+    \caption{Kiến trúc phân cấp Leader (\texttt{APF\_L}) và hai Follower độc lập ($H_\infty$ + \texttt{APF\_F} + chuyển mạch kênh Y).}
+    \label{fig:arch_hierarchy}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{sim_crop.png}
+    \caption{Sơ đồ khối Simulink \texttt{Formation\_APF\_52.slx} trên MATLAB R2022b.}
+    \label{fig:simulink_arch}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.78\textwidth]{live_crop.png}
+    \caption{Cửa sổ mô phỏng trực quan 2D/3D và chuyển mạch \texttt{mode} (Case~1, $t=125{,}0\text{ s}$).}
+    \label{fig:live_sim}
+\end{figure}
+
+\section{Tham số thuật toán và cấu hình kịch bản kiểm chứng}
+Toàn bộ tham số Improved APF và cấu hình 3 nhóm kịch bản mô phỏng tổng hợp tại Bảng~\ref{tab:apf_params} và Bảng~\ref{tab:scenarios}.
+
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp tham số thuật toán Improved APF và chuyển mạch.}
+\label{tab:apf_params}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} l c c >{\raggedright\arraybackslash}p{6.0cm} @{}}
+\toprule
+\textbf{Tham số} & \textbf{Ký hiệu} & \textbf{Giá trị} & \textbf{Căn cứ} \\
+\midrule
+Hệ số thế đẩy / dẫn đường / kết hợp & $K_{\mathrm{mpf}}, K_{\mathrm{traj}}, K_{\mathrm{Fl}}$ & $1{,}0;\; 2{,}0;\; 0{,}8$ & Bảng 5 bài báo \cite{sheng2023} \\
+Tỉ lệ vùng an toàn & $\sigma / R_{\mathrm{obs}}$ & $1{,}3$ & Vùng đệm $30\%$ quanh vật cản \\
+Khoảng dịch tâm & $d_s$ & $0{,}5\,R_{\min}$ & Thỏa $d_s < R_{\min}$ sau Eq.~(39) \\
+Góc dẫn đường max / Chuẩn hóa & $\xi_{\max},\, R_{\mathrm{obj}}$ & $\pi/3,\; 100\text{ m}$ & Hội tụ êm, cùng bậc cự ly đội hình \\
+Hệ số thoát cực trị (Eq.~47) & $(a, b)$ & $(0{,}8;\, 1{,}2)$ & Phá đối xứng, thêm vi nhiễu $0{,}05$ \\
+Hệ số cảnh báo (5.2.1 / 5.2.2) & $K_{\mathrm{alert}}$ & $0{,}75\text{ vs }1{,}50$ / $1{,}25$ & Sửa mâu thuẫn Bảng 5 ($>1$); $\Delta X_{\mathrm{crit}}\approx 563\text{ m}$ \\
+Bão hòa góc $H_\infty$ / Chốt cờ & $|\Delta\psi|_{\max},\, T_s$ & $0{,}65\text{ rad},\; 0{,}02\text{ s}$ & Phối hợp anti-windup và \texttt{Unit Delay} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu hình đầu vào của 3 nhóm kịch bản mô phỏng kiểm chứng.}
+\label{tab:scenarios}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{3.2cm} @{}}
+\toprule
+\textbf{Kịch bản} & \textbf{Vị trí đầu \& Trạng thái} & \textbf{Lệnh / Vật cản} & \textbf{Thời gian} \\
+\midrule
+\textbf{5.1.1} Tăng tốc & $L(0,100),\, W_1(-100,0),$\newline $W_2(-100,200);\, V_0=35,\, h_0=200$ & $V_L: 35\to 55\text{ m/s}$ (dốc $100\text{ s}$) & $300\text{ s}$ (xem $0\text{--}200\text{ s}$) \\
+\textbf{5.1.2} Lên cao & Như 5.1.1 & $h_L: 200\to 250\text{ m}$ từ $20\text{ s}$ (dốc $12{,}5\text{ s}$) & $300\text{ s}$ (xem $0\text{--}200\text{ s}$) \\
+\textbf{5.1.3} Rẽ hướng & Như 5.1.1 & $\psi_L: 0^\circ\to 60^\circ$ từ $20\text{ s}$ (dốc $90\text{ s}$) & $300\text{ s}$ (xem $0\text{--}200\text{ s}$) \\
+\textbf{5.1.4} Kết hợp 3D & Như 5.1.1 & Từ $20\text{ s}$: $+10\text{ m/s}, +100\text{ m}, +90^\circ$ ($45\text{ s}$); $70\text{ s}$: $+90^\circ$ & $300\text{ s}$ (xem $0\text{--}200\text{ s}$) \\
+\textbf{5.2.1} 1 UAV né cản & $(0,0,400), \psi_0=45^\circ$, đích $(2000,2000,400)$ & $(500,450,R150)$, $(800,1000,R150)$, $(1400,1200,R100)$ & $90\text{ s}$ ($\Delta t=0{,}05\text{ s}$) \\
+\textbf{5.2.2} Case 1 & Hàng ngang $X=0$: $L(0,0),$\newline $W_1(-100,0),\, W_2(100,0),\, h_0=400$ & $R=100\text{ m}$: $(600,50)$, $(1200,-50)$, $(1800,50)$ & $220\text{ s}$ ($T_s=0{,}02\text{ s}$) \\
+\textbf{5.2.2} Case 2 & Như Case 1 & $R=100\text{ m}$: $(600,50)$, $(950,-50)$, $(1300,50)$ & $220\text{ s}$ ($T_s=0{,}02\text{ s}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+% CHUONG 5
+% ==========================================================================
+\chapter{Kết quả mô phỏng, phân tích và đánh giá định lượng}
+
+\section{Kết quả giữ đội hình 3 UAV (Mục 5.1)}
+Bảng~\ref{tab:res_51} tổng hợp số liệu từ \texttt{results\_51.csv} đối chiếu với bài báo gốc trên cả 4 kịch bản.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả giữ đội hình 3 UAV Mục 5.1 ($H_\infty$ quy đổi thứ nguyên).}
+\label{tab:res_51}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.55cm} >{\centering\arraybackslash}p{1.2cm} >{\centering\arraybackslash}p{1.15cm} >{\centering\arraybackslash}p{2.15cm} c @{}}
+\toprule
+\textbf{Kịch bản} & \textbf{Bài báo gốc \cite{sheng2023}} & \textbf{$\max|e_x|$ (m) F1/F2} & \textbf{$\max|e_y|$} & \textbf{$\max|e_z|$} & \textbf{Sai số cuối / $\psi$} & \textbf{Đánh giá} \\
+\midrule
+5.1.1 ($+20\text{ m/s}$) & Lệch $x<2\text{ m}$ & $2{,}5598/2{,}5598$ & $0{,}0000$ & $0{,}0000$ & $2{,}05\times 10^{-5}\text{ m}$ / $0^\circ$ & \textbf{Đạt} \\
+5.1.2 ($+50\text{ m}$) & Lệch $z=0{,}12\text{ m}$ & $1{,}4\times 10^{-14}$ & $0{,}0000$ & $0{,}1210$ & $3{,}62\times 10^{-11}\text{ m}$ / $0^\circ$ & \textbf{Đạt} \\
+5.1.3 ($+60^\circ$) & $x:103/104{,}6$; $y:95{,}3/97$ & $3{,}6753/3{,}7579$ & $0{,}2838$\newline$0{,}2587$ & $0{,}0000$ & $3{,}79\times 10^{-6}\text{ m}$ / $60^\circ$ & \textbf{Đạt} \\
+5.1.4 (Kết hợp) & $x:8{,}3/7{,}5$; $y:11{,}2/10{,}6$ & $11{,}5039/13{,}4575$ & $1{,}3815$\newline$1{,}2363$ & $0{,}0672$ & $\le 6{,}98\times 10^{-5}\text{ m}$ / $180^\circ$ & \textbf{Đạt} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{5.1.1 (Hình~\ref{fig:res511}):} Hai Follower bám đối xứng hoàn toàn; do trễ $\tau_v=3\text{ s}$, lệch dọc cực đại $2{,}56\text{ m}$ ($\le 3\text{ m}$), kênh $y, z$ bằng $0$.
+    \item \textbf{5.1.2 (Hình~\ref{fig:res512}):} Sai lệch độ cao cực đại $0{,}1210\text{ m}$ (\textbf{khớp $99{,}2\%$} bài báo), tách kênh tuyệt đối với X, Y ($\sim 10^{-14}\text{ m}$).
+    \item \textbf{5.1.3 (Hình~\ref{fig:res513}):} Khi rẽ phải $+60^\circ$, cánh ngoài tăng tốc và cánh trong giảm tốc tạo lệch dọc ngược dấu; cả 3 UAV hội tụ chính xác tại $\psi=60{,}0000^\circ$.
+    \item \textbf{5.1.4 (Hình~\ref{fig:res514}):} Dù kích thích mạnh đồng thời 3 kênh (quỹ đạo 3D chữ U), hệ ổn định bền vững và sai số cuối $\le 6{,}98\times 10^{-5}\text{ m}$.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Fig16.png}\par\footnotesize(a) Trạng thái $h,V,\psi$ (Fig.~16).\end{minipage}\hfill
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Fig17.png}\par\footnotesize(b) Khoảng cách $y,z,x$ (Fig.~17).\end{minipage}
+    \caption{Kịch bản 5.1.1 -- Tăng tốc $+20\text{ m/s}$ trong $100\text{ s}$.}
+    \label{fig:res511}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Fig18.png}\par\footnotesize(a) Trạng thái $h,V,\psi$ (Fig.~18).\end{minipage}\hfill
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Fig19.png}\par\footnotesize(b) Khoảng cách $y,z,x$ (Fig.~19).\end{minipage}
+    \caption{Kịch bản 5.1.2 -- Leo cao $+50\text{ m}$ từ $t=20\text{ s}$.}
+    \label{fig:res512}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Fig20.png}\par\footnotesize(a) Quỹ đạo ngang (Fig.~20).\end{minipage}\hfill
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Fig22.png}\par\footnotesize(b) Khoảng cách $y,z,x$ (Fig.~22).\end{minipage}
+    \caption{Kịch bản 5.1.3 -- Rẽ hướng $+60^\circ$.}
+    \label{fig:res513}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Fig24.png}\par\footnotesize(a) Khoảng cách $y,z,x$ (Fig.~24).\end{minipage}\hfill
+    \begin{minipage}[b]{0.49\textwidth}\centering\includegraphics[width=\textwidth]{Fig25.png}\par\footnotesize(b) Quỹ đạo 3D chữ U (Fig.~25).\end{minipage}
+    \caption{Kịch bản 5.1.4 -- Cơ động kết hợp 3 kênh.}
+    \label{fig:res514}
+\end{figure}
+
+\section{Kết quả 1 UAV tránh 3 vật cản bằng Improved APF (Mục 5.2.1)}
+Bảng~\ref{tab:res_521} và Hình~\ref{fig:res521}--\ref{fig:res521_mode} chứng minh thực nghiệm mâu thuẫn $K_{\mathrm{alert}}$: với $0{,}75$ (Bảng 5), cự ly cảnh báo $\approx 308\text{ m}$ kích hoạt muộn ($t\approx 10\text{ s}$) gây va chạm Obs~1 ($-14{,}41\text{ m}$); với $1{,}50 > 1$, cự ly $\approx 617\text{ m}$ kích hoạt sớm ($t\approx 2\text{ s}$), né an toàn cả 3 vật cản (khoảng hở tối thiểu $+42{,}32\text{ m}$) và về quỹ đạo với sai số $0{,}05\text{ m}$.
+
+\begin{table}[htbp]
+\centering
+\caption{So sánh hệ số cảnh báo $K_{\mathrm{alert}} = 0{,}75$ và $1{,}50$ tại Mục 5.2.1.}
+\label{tab:res_521}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} c c c c c @{}}
+\toprule
+\textbf{$K_{\mathrm{alert}}$} & \textbf{MinDist Obs 1/2/3 (m)} & \textbf{Khoảng hở $d-R_{\mathrm{obs}}$ (m)} & \textbf{Sai số cuối} & \textbf{Đánh giá} \\
+\midrule
+$0{,}75$ (Bảng 5) & $135{,}59 \mid 262{,}39 \mid 195{,}78$ & $\mathbf{-14{,}41}$ (va chạm) $\mid +112{,}39 \mid +95{,}78$ & $0{,}05\text{ m}$ & Không đạt \\
+$\mathbf{1{,}50}$ ($>1$, chọn) & $\mathbf{192{,}32 \mid 239{,}28 \mid 195{,}20}$ & $\mathbf{+42{,}32 \mid +89{,}28 \mid +95{,}20}$ & $0{,}05\text{ m}$ & \textbf{Đạt} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.42\textwidth}\centering\includegraphics[width=\textwidth]{Fig27.png}\par\footnotesize(a) Môi trường bay 3D (Fig.~27).\end{minipage}\hfill
+    \begin{minipage}[b]{0.56\textwidth}\centering\includegraphics[width=\textwidth]{Fig28.png}\par\footnotesize(b) Quỹ đạo 3D và so sánh 2D (Fig.~28).\end{minipage}
+    \caption{Kịch bản 5.2.1 -- 1 UAV tránh 3 vật cản ($K_{\mathrm{alert}}=0{,}75$ vs $1{,}50$).}
+    \label{fig:res521}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.64\textwidth]{Fig28_mode.png}
+    \caption{Trạng thái chuyển mạch $\mathrm{mode}(t)$ tại Mục 5.2.1 ($K_{\mathrm{alert}}=1{,}50$ bật từ $t\approx 2\text{ s}$ tới $61\text{ s}$).}
+    \label{fig:res521_mode}
+\end{figure}
+
+\section{Kết quả đội hình 3 UAV giữ đội hình và tránh vật cản (Mục 5.2.2)}
+Số liệu từ \texttt{results\_52.csv} tổng hợp ở Bảng~\ref{tab:res_52}; quỹ đạo 3D, cận cảnh giao cắt và đối chiếu chế độ chuyển mạch trình bày tại Hình~\ref{fig:res52_3d}--\ref{fig:res52_cases}.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả kiểm chứng Mục 5.2.2 ($R_{\mathrm{obs}}=100\text{ m}$, $\sigma=130\text{ m}$, $220\text{ s}$).}
+\label{tab:res_52}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} l l c c c c @{}}
+\toprule
+\textbf{Case} & \textbf{UAV} & \textbf{MinObs 1 / 2 / 3 (m)} & \textbf{MinPair (m)} & \textbf{Hồi ($<5\text{ m}$)} & \textbf{Sai số cuối} \\
+\midrule
+Case 1 & Leader & $145{,}27/144{,}71/144{,}71$ & $30{,}04$ (L--F1) & -- & $\mathrm{mode}=0$ \\
+($600\text{ m}$) & Follower 1 & $198{,}01/138{,}92/183{,}68$ & $30{,}04$ (L--F1) & $93{,}3\text{ s}$ & $6{,}76\times 10^{-8}\text{ m}$ \\
+ & Follower 2 & $138{,}94/214{,}88/107{,}32^*$ & $60{,}95$ (L--F2) & $108{,}1\text{ s}$ & $3{,}88\times 10^{-7}\text{ m}$ \\
+\midrule
+Case 2 & Leader & $148{,}30/134{,}52/172{,}55$ & $29{,}77$ (L--F1) & -- & $\mathrm{mode}=0$ \\
+($350\text{ m}$) & Follower 1 & $215{,}05/152{,}37/192{,}57$ & $29{,}77$ (L--F1) & $68{,}9\text{ s}$ & $9{,}87\times 10^{-9}\text{ m}$ \\
+ & Follower 2 & $138{,}94/213{,}33/145{,}85$ & $84{,}06$ (L--F2) & $62{,}1\text{ s}$ & $4{,}78\times 10^{-9}\text{ m}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright\footnotesize{$^*$F2 tại Obs~3 (Case~1) đạt $107{,}32\text{ m} > R_{\mathrm{obs}}=100\text{ m}$ (an toàn, hơi nhỏ hơn $\sigma=130\text{ m}$ do vòng cùng phía Leader).}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{An toàn liên UAV:} Nhờ lệch pha thời gian qua vùng giao cắt (Hình~\ref{fig:res52_3d}b), khoảng cách cặp nhỏ nhất luôn vượt ngưỡng $20\text{ m}$ ($30{,}04\text{ m}$ ở Case~1 và $29{,}77\text{ m}$ ở Case~2).
+    \item \textbf{Case~1 ($\Delta X=600\text{ m}>563\text{ m}$, Hình~\ref{fig:res52_cases}a):} \textbf{Leader} bật/tắt 3 xung rời rạc $1\to 0\to 1$ ($\sim 22\text{ s}$, $\sim 40\text{ s}$); \textbf{2 Follower} chốt $\mathrm{mode}=1$ liên tục tới $\sim 58\text{--}61\text{ s}$ do trễ hình học rồi mới về $0$.
+    \item \textbf{Case~2 ($\Delta X=350\text{ m}<563\text{ m}$, Hình~\ref{fig:res52_cases}b):} Cả 3 UAV giữ $\mathrm{mode}=1$ liên tục tới $\sim 43\text{ s}$, triệt tiêu \emph{chattering} và tái lập chữ V nhanh hơn ($62{,}1\text{--}68{,}9\text{ s}$, sai số bậc $10^{-9}\text{ m}$).
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.70\textwidth]{Fig30.png}
+    \par\smallskip{\footnotesize (a) Quỹ đạo 3D toàn hành trình của 3 UAV (Fig.~30).}
+    \par\smallskip
+    \includegraphics[width=0.88\textwidth]{Fig31.png}
+    \par\smallskip{\footnotesize (b) Cận cảnh quỹ đạo qua Obs~1, 2 và 3 (Fig.~31).}
+    \caption{Kịch bản 5.2.2 -- Quỹ đạo 3D đội hình và cận cảnh vùng giao cắt.}
+    \label{fig:res52_3d}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.84\textwidth]{Fig32.png}
+    \par\smallskip{\footnotesize (a) Case~1 ($\Delta X=600\text{ m}>563\text{ m}$, Fig.~32).}
+    \par\smallskip
+    \includegraphics[width=0.84\textwidth]{Fig33.png}
+    \par\smallskip{\footnotesize (b) Case~2 ($\Delta X=350\text{ m}<563\text{ m}$, Fig.~33).}
+    \caption{Đối chiếu quỹ đạo 2D và chuyển mạch $\mathrm{mode}(t)$ giữa Case~1 và Case~2.}
+    \label{fig:res52_cases}
+\end{figure}
+
+\section{Đánh giá tổng hợp}
+Toàn bộ 3 nhóm kịch bản đều \textbf{Đạt} so với bài báo gốc \cite{sheng2023}: Mục~5.1 tái tạo $4/4$ kịch bản ổn định (đỉnh lệch độ cao $0{,}1210\text{ m}$, sai số cuối $\le 6{,}98\times 10^{-5}\text{ m}$); Mục~5.2.1 chứng minh rõ điều kiện $K_{\mathrm{alert}}>1$ ($+42{,}32\text{ m}$ vs va chạm $-14{,}41\text{ m}$); Mục~5.2.2 an toàn tuyệt đối ($\mathrm{MinPair}\ge 29{,}77\text{ m}>20\text{ m}$), tái lập chữ V mượt với sai số cuối $<4\times 10^{-7}\text{ m}$.
+
+% ==========================================================================
+% KET LUAN VA HUONG PHAT TRIEN
+% ==========================================================================
+\chapter*{Kết luận và hướng phát triển}
+\addcontentsline{toc}{chapter}{Kết luận và hướng phát triển}
+
+\section*{1. Kết luận}
+\begin{itemize}
+    \item Hoàn thiện mô hình động học 3 UAV cánh cố định có ràng buộc bao bay, hệ tọa độ tương đối và không gian trạng thái vô thứ nguyên 3 kênh.
+    \item Khắc phục lỗi mất ổn định kênh X bằng phép quy đổi thứ nguyên $K_X$ (cực về $-0{,}134\pm 0{,}455i$), giữ nguyên $K_Y, K_Z$ và áp dụng khởi động không giật (\emph{Bumpless Start}, $E_1, E_2$, tag \texttt{global}).
+    \item Triển khai đầy đủ Improved APF, xử lý mâu thuẫn $K_{\mathrm{alert}}>1$ và xác lập ngưỡng tới hạn $\Delta X_{\mathrm{crit}}\approx 563\text{ m}$ phân biệt Case~1 và Case~2.
+    \item Kiểm chứng thành công $100\%$ kịch bản Mục~5.1, 5.2.1 và 5.2.2 trên MATLAB/Simulink R2022b ($\mathrm{MinPair}\ge 29{,}77\text{ m}$, sai số hồi phục $<4\times 10^{-7}\text{ m}$).
+\end{itemize}
+
+\section*{2. Hướng phát triển}
+\begin{enumerate}
+    \item \textbf{Tránh vật cản 3D và vật cản động:} Mở rộng lực đẩy biến dạng sang trục Z kèm dự đoán vận tốc tương đối của chướng ngại vật.
+    \item \textbf{Mạng truyền thông thực tế (EE4829):} Đánh giá độ bền vững $H_\infty$ khi có trễ truyền thông thay đổi theo thời gian và mất gói tin trên kênh Leader $\to$ Follower.
+    \item \textbf{Mở rộng quy mô $N$ UAV:} Bổ sung lực đẩy liên tác tử trong pha $\mathrm{mode}=1$ và kiểm chứng trên đồ thị phân tán có cây bao phủ.
+\end{enumerate}
+
+% ==========================================================================
+% TAI LIEU THAM KHAO
+% ==========================================================================
+\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{thebibliography}{9}
+
+\bibitem{sheng2023}
+H. Sheng, J. Zhang, Z. Yan, B. Yin, S. Liu, T. Bai, and D. Wang,
+``New multi-UAV formation keeping method based on improved artificial potential field,''
+\textit{Chinese Journal of Aeronautics}, vol.~36, no.~11, pp.~249--270, 2023.
+DOI: 10.1016/j.cja.2023.07.030.
+
+\bibitem{tuynh_ee4829}
+Trịnh Hoàng Minh, Nguyễn Minh Hiệu, Phạm Văn Tuynh,
+\textit{Bài giảng Học phần EE4829 -- Điều khiển nối mạng và Điều khiển hệ đa tác tử},
+Khoa Tự động hóa, Trường Điện -- Điện tử, Đại học Bách khoa Hà Nội, 2026.
+
+\bibitem{beard2012}
+R. W. Beard and T. W. McLain,
+\textit{Small Unmanned Aircraft: Theory and Practice},
+Princeton, NJ, USA: Princeton University Press, 2012.
+
+\bibitem{khatib1986}
+O. Khatib,
+``Real-time obstacle avoidance for manipulators and mobile robots,''
+\textit{The International Journal of Robotics Research}, vol.~5, no.~1, pp.~90--98, 1986.
+
+\bibitem{zhou1998}
+K. Zhou and J. C. Doyle,
+\textit{Essentials of Robust Control},
+Upper Saddle River, NJ, USA: Prentice Hall, 1998.
+
+\bibitem{mesbahi2010}
+M. Mesbahi and M. Egerstedt,
+\textit{Graph Theoretic Methods in Multiagent Networks},
+Princeton, NJ, USA: Princeton University Press, 2010.
+
+\bibitem{ahn2020}
+H.-S. Ahn,
+\textit{Formation Control: Approaches for Distributed Agents},
+Cham, Switzerland: Springer, 2020.
+
+\end{thebibliography}
+
+% ==========================================================================
+% PHU LUC: MA NGUON MATLAB
+% ==========================================================================
+\appendix
+\chapter{Mã nguồn MATLAB mô phỏng và kiểm chứng}
+
+Phụ lục đính kèm 8 tệp mã nguồn MATLAB cốt lõi dùng đường dẫn tương đối tự động. Các tệp dựng mô hình Simulink (\texttt{build\_51.m}, \texttt{build\_52.m}), hoạt ảnh (\texttt{play\_visual\_52.m}, \texttt{go52.m}) và tệp \texttt{.slx} nằm đầy đủ trong thư mục \texttt{03\_Code\_Matlab/}.
+
+\section{Tệp \texttt{run\_all.m} -- Chạy tổng hợp toàn bộ kịch bản}
+\lstinputlisting[caption={Tập lệnh chạy tổng hợp Mục 5.1, 5.2.1 và 5.2.2 (\texttt{run\_all.m}).}]{matlab_code/run_all.m}
+
+\section{Tệp \texttt{params\_51.m} -- Tham số và kịch bản Mục 5.1}
+\lstinputlisting[caption={Tham số UAV, ma trận $K_X$ quy đổi và 4 kịch bản Leader (\texttt{params\_51.m}).}]{matlab_code/params_51.m}
+
+\section{Tệp \texttt{run\_51.m} -- Mô phỏng và xuất kết quả Mục 5.1}
+\lstinputlisting[caption={Thực thi 4 kịch bản giữ đội hình trên \texttt{Formation\_51.slx} (\texttt{run\_51.m}).}]{matlab_code/run_51.m}
+
+\section{Tệp \texttt{APF\_Guidance.m} -- Hàm thuật toán Improved APF}
+\lstinputlisting[caption={Hàm Improved APF tính lệnh góc hướng và trạng thái chuyển mạch (\texttt{APF\_Guidance.m}).}]{matlab_code/APF_Guidance.m}
+
+\section{Tệp \texttt{params\_521.m} -- Tham số Mục 5.2.1}
+\lstinputlisting[caption={Tham số kịch bản 1 UAV tránh 3 vật cản (\texttt{params\_521.m}).}]{matlab_code/params_521.m}
+
+\section{Tệp \texttt{apf\_single.m} -- Mô phỏng kiểm chứng Mục 5.2.1}
+\lstinputlisting[caption={So sánh $K_{\mathrm{alert}} = 0{,}75$ và $1{,}50$ cho 1 UAV (\texttt{apf\_single.m}).}]{matlab_code/apf_single.m}
+
+\section{Tệp \texttt{params\_52.m} -- Tham số Mục 5.2.2}
+\lstinputlisting[caption={Tham số đội hình 3 UAV, quỹ đạo song song và vật cản Case 1/2 (\texttt{params\_52.m}).}]{matlab_code/params_52.m}
+
+\section{Tệp \texttt{run\_52.m} -- Mô phỏng và đánh giá Mục 5.2.2}
+\lstinputlisting[caption={Thực thi Case 1 \& Case 2 trên \texttt{Formation\_APF\_52.slx} (\texttt{run\_52.m}).}]{matlab_code/run_52.m}
+
+\end{document}
